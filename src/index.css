@@ -1,0 +1,381 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-obsidian: #050806;
+  --color-surface: #0c120e;
+  --color-surface-elevated: #111914;
+  --color-emerald-core: #22c55e;
+  --color-emerald-deep: #16a34a;
+  --color-steel-cyan: #38bdf8;
+}
+
+/* Light Mode semantic palette (crisp Swiss forensic precision) */
+:root {
+  color-scheme: light;
+  --bg-canvas: #f3f6f4;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f8fbf9;
+  --bg-inset: #e8eeea;
+  --bg-header-scrolled: rgba(243, 246, 244, 0.88);
+  --bg-dock: rgba(255, 255, 255, 0.88);
+  --bg-dock-active: rgba(22, 163, 74, 0.12);
+  --bg-marquee: rgba(235, 241, 237, 0.85);
+  --bg-modal-backdrop: rgba(11, 22, 16, 0.55);
+
+  --border-subtle: rgba(11, 22, 16, 0.1);
+  --border-strong: rgba(11, 22, 16, 0.18);
+  --border-divider: rgba(11, 22, 16, 0.08);
+  --border-emerald-soft: rgba(21, 128, 61, 0.35);
+
+  --ink-primary: #0b1610;
+  --ink-secondary: #2e3f35;
+  --ink-muted: #4b5d52;
+  --ink-subtle: #596b60;
+
+  --accent-emerald: #15803d;
+  --accent-emerald-bright: #16a34a;
+  --accent-cyan: #0369a1;
+  --eyebrow-emerald: #166534;
+  --eyebrow-cyan: #075985;
+  --accent-cta-bg: #16a34a;
+  --accent-cta-hover: #15803d;
+  --accent-cta-ink: #ffffff;
+
+  --grid-line: rgba(11, 22, 16, 0.045);
+  --shadow-dock: 0 12px 32px rgba(11, 22, 16, 0.09);
+  --shadow-card: 0 4px 20px rgba(11, 22, 16, 0.04);
+  --shadow-modal: 0 28px 80px rgba(11, 22, 16, 0.24);
+  --scrollbar-track: #e9efeb;
+  --scrollbar-thumb: #bcc8c0;
+  --scrollbar-thumb-hover: #97a89d;
+}
+
+/* Dark Mode semantic palette (original deep carbon HTI authority) */
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #050806;
+  --bg-surface: #0c120e;
+  --bg-surface-hover: #111914;
+  --bg-inset: #070b08;
+  --bg-header-scrolled: rgba(5, 8, 6, 0.88);
+  --bg-dock: rgba(12, 18, 14, 0.86);
+  --bg-dock-active: rgba(34, 197, 94, 0.15);
+  --bg-marquee: rgba(7, 11, 8, 0.78);
+  --bg-modal-backdrop: rgba(2, 4, 3, 0.82);
+
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-divider: rgba(255, 255, 255, 0.07);
+  --border-emerald-soft: rgba(34, 197, 94, 0.38);
+
+  --ink-primary: #f1f5f2;
+  --ink-secondary: #b6c3bb;
+  --ink-muted: #93a39a;
+  --ink-subtle: #7c8d83;
+
+  --accent-emerald: #22c55e;
+  --accent-emerald-bright: #4ade80;
+  --accent-cyan: #38bdf8;
+  --eyebrow-emerald: #4ade80;
+  --eyebrow-cyan: #7dd3fc;
+  --accent-cta-bg: #22c55e;
+  --accent-cta-hover: #16a34a;
+  --accent-cta-ink: #041208;
+
+  --grid-line: rgba(255, 255, 255, 0.028);
+  --shadow-dock: 0 14px 40px rgba(0, 0, 0, 0.58);
+  --shadow-card: 0 0 0 rgba(0, 0, 0, 0);
+  --shadow-modal: 0 32px 96px rgba(0, 0, 0, 0.85);
+  --scrollbar-track: #050806;
+  --scrollbar-thumb: #1c2620;
+  --scrollbar-thumb-hover: #2b3b31;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+    font-size: 16px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    letter-spacing: 0.004em;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.012em;
+  }
+}
+
+/* Fluid global typographic scale (presence & readability across viewports) */
+.type-hero {
+  font-size: clamp(2.55rem, 5.2vw, 5.45rem);
+  line-height: 1.04;
+  letter-spacing: -0.024em;
+}
+
+.type-h2 {
+  font-size: clamp(2.2rem, 3.75vw, 3.65rem);
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+}
+
+.type-h3 {
+  font-size: clamp(1.32rem, 1.7vw, 1.68rem);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+}
+
+.type-lead {
+  font-size: clamp(1.08rem, 1.38vw, 1.38rem);
+  line-height: 1.58;
+}
+
+.type-body {
+  font-size: clamp(0.95rem, 1.02vw, 1.06rem);
+  line-height: 1.65;
+}
+
+.type-eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 0.96vw, 1.02rem);
+  font-weight: 400;
+  letter-spacing: 0.045em;
+  line-height: 1.35;
+}
+
+/* Unified horizontal alignment matching the editorial width mark */
+.page-container {
+  width: 100%;
+  max-width: 1740px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .page-container {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-container {
+    padding-inline: 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .page-container {
+    padding-inline: 3.5rem;
+  }
+}
+
+/* Subtle institutional grid background texture */
+.forensic-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Radial mask to integrate the 3D hero sculpture cleanly into dark mode #050806 */
+.sphere-radial-mask {
+  mask-image: radial-gradient(circle at center, #000 54%, rgba(0, 0, 0, 0.85) 66%, transparent 94%);
+  -webkit-mask-image: radial-gradient(circle at center, #000 54%, rgba(0, 0, 0, 0.85) 66%, transparent 94%);
+}
+
+/* Motion keyframes (compositor-only: transform & opacity) */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tabFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, -8px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0) scale(1.015);
+  }
+}
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes glowBreathe {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes marqueeGlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-panel-enter {
+  animation: panelEnter 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-tab-fade {
+  animation: tabFade 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hero-rise {
+  opacity: 0;
+  animation: heroRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSpin 42s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitSpinReverse 56s linear infinite;
+}
+
+.animate-glow-breathe {
+  animation: glowBreathe 7s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marqueeGlide 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Scroll-triggered reveal transition */
+.reveal-base {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Theme-aware custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-panel-enter,
+  .animate-tab-fade,
+  .animate-hero-rise,
+  .animate-float-slow,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-glow-breathe,
+  .animate-marquee {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

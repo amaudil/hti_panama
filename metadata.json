@@ -1,0 +1,6 @@
+{
+  "name": "HTI Panamá — Tecnología que se convierte en Evidencia",
+  "description": "Soluciones institucionales de ciencia forense digital, verificación de identidad, biometría e inteligencia forense para gobierno, banca y laboratorios en Panamá y Latinoamérica.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
